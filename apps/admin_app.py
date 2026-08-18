@@ -5,6 +5,13 @@ import os
 import time
 import html
 import numpy as np
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
@@ -429,13 +436,9 @@ def login():
 
     if st.button("Login"):
 
-        if user == "admin" and pwd == "admin123":
+        if user == ADMIN_USERNAME and pwd == ADMIN_PASSWORD:
             st.session_state.logged_in = True
             st.rerun()
-        elif user == "sabari" and pwd == "santa123":
-            st.session_state.logged_in = True
-            st.rerun()
-
         else:
             st.error("Invalid credentials")
 #---------------- DASHBOARD ----------------

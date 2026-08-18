@@ -115,21 +115,20 @@ After running a command, Streamlit will show a local URL in the terminal. Open t
 
 ## Official Login
 
-Default official login:
+## Environment Configuration
 
-```txt
-Username: admin
-Password: admin123
-```
+Before running the application, create a `.env` file in the project root directory.
 
-Alternative official login:
+Use the `.env.example` file as a reference for the required environment variables.
 
-```txt
-Username: sabari
-Password: santa123
-```
+Copy the variables from `.env.example` into `.env` and replace the placeholder values with your own credentials.
 
-For real-world use, change these credentials or move them to a secure database or environment variables.
+Example:
+
+.env.example → Reference
+.env → Actual local configuration
+
+⚠️ Do not upload the `.env` file to GitHub because it contains sensitive credentials.
 
 ## Basic Workflow
 

@@ -3,10 +3,14 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.image import MIMEImage
 from datetime import datetime
+import os
+from dotenv import load_dotenv
 
-SENDER_EMAIL = "havocsabari123@gmail.com"
-SENDER_PASSWORD = "jwcegprzlqmjgpjf"
-RECEIVER_EMAIL = "sabarisanjai143@gmail.com"
+load_dotenv()
+
+SENDER_EMAIL = os.getenv("SENDER_EMAIL")
+SENDER_PASSWORD = os.getenv("SENDER_PASSWORD")
+RECEIVER_EMAIL = os.getenv("RECEIVER_EMAIL")
 
 def send_email_alert(person, location):
     name = person[1] if len(person) > 1 else "Unknown"
@@ -17,7 +21,7 @@ def send_email_alert(person, location):
     photo_path = person[9] if len(person) > 9 else None
     time_now = datetime.now().strftime("%H:%M:%S")
 
-    subject = "🚨 Missing Person Detected"
+    subject = "Missing Person Detected"
 
     body = f"""
 ALERT: Missing person detected
